@@ -1,0 +1,654 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Championnat de France Karaté Seniors 2026 | Chambly</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&family=Oswald:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        :root {
+            --primary: #dc2626;
+            --primary-dark: #991b1b;
+            --secondary: #1e1b4b;
+            --accent: #fbbf24;
+        }
+        
+        body {
+            font-family: 'Montserrat', sans-serif;
+        }
+        
+        .font-display {
+            font-family: 'Oswald', sans-serif;
+        }
+        
+        .hero-bg {
+            background: linear-gradient(135deg, rgba(220,38,38,0.95) 0%, rgba(30,27,75,0.9) 100%),
+                        url('https://images.unsplash.com/photo-1546519638-68e109498ffc?w=1920&q=80') center/cover;
+        }
+        
+        .card-hover {
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .card-hover:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+        }
+        
+        .gradient-text {
+            background: linear-gradient(135deg, #fbbf24 0%, #f59e0b 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .shine {
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .shine::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+            animation: shine 3s infinite;
+        }
+        
+        @keyframes shine {
+            0% { left: -100%; }
+            50%, 100% { left: 100%; }
+        }
+        
+        .animate-float {
+            animation: float 6s ease-in-out infinite;
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+        
+        .pulse-glow {
+            animation: pulse-glow 2s ease-in-out infinite;
+        }
+        
+        @keyframes pulse-glow {
+            0%, 100% { box-shadow: 0 0 20px rgba(220,38,38,0.4); }
+            50% { box-shadow: 0 0 40px rgba(220,38,38,0.8); }
+        }
+        
+        .countdown-box {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+        }
+        
+        .pattern-bg {
+            background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.05'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+        }
+        
+        .section-divider {
+            background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 320'%3E%3Cpath fill='%23dc2626' fill-opacity='1' d='M0,224L48,213.3C96,203,192,181,288,181.3C384,181,480,203,576,224C672,245,768,267,864,261.3C960,256,1056,224,1152,197.3C1248,171,1344,149,1392,138.7L1440,128L1440,320L1392,320C1344,320,1248,320,1152,320C1056,320,960,320,864,320C768,320,672,320,576,320C480,320,384,320,288,320C192,320,96,320,48,320L0,320Z'%3E%3C/path%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-size: cover;
+        }
+        
+        .flip-card {
+            perspective: 1000px;
+        }
+        
+        .flip-card-inner {
+            transition: transform 0.6s;
+            transform-style: preserve-3d;
+        }
+        
+        .flip-card:hover .flip-card-inner {
+            transform: rotateY(180deg);
+        }
+        
+        .flip-card-front, .flip-card-back {
+            backface-visibility: hidden;
+        }
+        
+        .flip-card-back {
+            transform: rotateY(180deg);
+        }
+    </style>
+</head>
+<body class="bg-gray-900 text-white">
+    <!-- Hero Section -->
+    <header class="hero-bg min-h-screen flex items-center justify-center relative overflow-hidden">
+        <div class="absolute inset-0 pattern-bg"></div>
+        
+        <!-- Floating Elements -->
+        <div class="absolute top-20 left-10 animate-float opacity-20">
+            <img src="https://images.unsplash.com/photo-1599058945522-28d584b6f0ff?w=200&q=80" alt="Karaté" class="w-32 h-32 rounded-full border-4 border-white">
+        </div>
+        <div class="absolute bottom-40 right-20 animate-float opacity-20" style="animation-delay: 2s;">
+            <img src="https://images.unsplash.com/photo-1569003339405-ea396a5a8a90?w=200&q=80" alt="Karaté" class="w-40 h-40 rounded-full border-4 border-white">
+        </div>
+        
+        <div class="relative z-10 text-center px-4 max-w-6xl mx-auto">
+            <!-- Badge -->
+            <div class="inline-flex items-center gap-2 bg-white/10 backdrop-blur-sm px-6 py-3 rounded-full mb-8">
+                <i data-lucide="trophy" class="w-5 h-5 text-yellow-400"></i>
+                <span class="text-sm font-medium">Événement Fédéral Officiel</span>
+            </div>
+            
+            <!-- Main Title -->
+            <h1 class="font-display text-5xl md:text-7xl lg:text-8xl font-black mb-6 leading-tight">
+                CHAMPIONNAT DE FRANCE
+                <span class="gradient-text block">KARATÉ SENIORS</span>
+            </h1>
+            
+            <!-- Event Details -->
+            <div class="flex flex-wrap justify-center gap-6 md:gap-12 mb-12">
+                <div class="flex items-center gap-3 bg-white/10 backdrop-blur-sm px-6 py-4 rounded-2xl">
+                    <i data-lucide="calendar" class="w-8 h-8 text-red-400"></i>
+                    <div class="text-left">
+                        <div class="text-sm text-gray-300">Dates</div>
+                        <div class="font-bold text-xl">4 & 5 Avril 2026</div>
+                    </div>
+                </div>
+                <div class="flex items-center gap-3 bg-white/10 backdrop-blur-sm px-6 py-4 rounded-2xl">
+                    <i data-lucide="map-pin" class="w-8 h-8 text-red-400"></i>
+                    <div class="text-left">
+                        <div class="text-sm text-gray-300">Lieu</div>
+                        <div class="font-bold text-xl">Chambly, Oise</div>
+                    </div>
+                </div>
+                <div class="flex items-center gap-3 bg-white/10 backdrop-blur-sm px-6 py-4 rounded-2xl">
+                    <i data-lucide="users" class="w-8 h-8 text-red-400"></i>
+                    <div class="text-left">
+                        <div class="text-sm text-gray-300">Participants</div>
+                        <div class="font-bold text-xl">~400 Athlètes</div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Countdown -->
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4 max-w-3xl mx-auto mb-12">
+                <div class="countdown-box rounded-2xl p-4 md:p-6">
+                    <div class="text-4xl md:text-6xl font-bold" id="days">00</div>
+                    <div class="text-sm text-red-200">Jours</div>
+                </div>
+                <div class="countdown-box rounded-2xl p-4 md:p-6">
+                    <div class="text-4xl md:text-6xl font-bold" id="hours">00</div>
+                    <div class="text-sm text-red-200">Heures</div>
+                </div>
+                <div class="countdown-box rounded-2xl p-4 md:p-6">
+                    <div class="text-4xl md:text-6xl font-bold" id="minutes">00</div>
+                    <div class="text-sm text-red-200">Minutes</div>
+                </div>
+                <div class="countdown-box rounded-2xl p-4 md:p-6">
+                    <div class="text-4xl md:text-6xl font-bold" id="seconds">00</div>
+                    <div class="text-sm text-red-200">Secondes</div>
+                </div>
+            </div>
+            
+            <!-- CTA Buttons -->
+            <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                <a href="#inscriptions" class="inline-flex items-center justify-center gap-2 bg-white text-red-700 px-8 py-4 rounded-xl font-bold text-lg hover:bg-red-50 transition-all pulse-glow">
+                    <i data-lucide="clipboard-list" class="w-6 h-6"></i>
+                    S'inscrire
+                </a>
+                <a href="#programme" class="inline-flex items-center justify-center gap-2 border-2 border-white text-white px-8 py-4 rounded-xl font-bold text-lg hover:bg-white hover:text-red-700 transition-all">
+                    <i data-lucide="clock" class="w-6 h-6"></i>
+                    Voir le Programme
+                </a>
+            </div>
+        </div>
+        
+        <!-- Scroll Indicator -->
+        <div class="absolute bottom-10 left-1/2 -translate-x-1/2 animate-bounce">
+            <i data-lucide="chevron-down" class="w-8 h-8 text-white/70"></i>
+        </div>
+    </header>
+
+    <!-- Section: About -->
+    <section class="py-24 bg-gray-800 relative">
+        <div class="container mx-auto px-4">
+            <div class="grid md:grid-cols-2 gap-12 items-center">
+                <div>
+                    <span class="inline-block px-4 py-2 bg-red-600 text-white text-sm font-bold rounded-full mb-6">L'ÉVÉNEMENT</span>
+                    <h2 class="font-display text-4xl md:text-5xl font-bold mb-6">
+                        Le Plus Prestigieux
+                        <span class="text-red-500">Championnat de France</span>
+                    </h2>
+                    <p class="text-gray-300 text-lg mb-6 leading-relaxed">
+                        Pour la <strong>deuxième année consécutive</strong>, Chambly accueille le Championnat de France Seniors de Karaté. 
+                        Cet événement rassemble les meilleurs athlètes français dans les disciplines du <strong>Kata</strong> (forme) et du <strong>Combat</strong>.
+                    </p>
+                    <p class="text-gray-300 text-lg mb-8 leading-relaxed">
+                        Organisé par la <strong>Fédération Française de Karaté</strong> en partenariat avec le 
+                        <strong>Karaté Club de Chambly</strong>, cette compétition représente l'apogée de la saison pour nos Seniors.
+                    </p>
+                    
+                    <div class="grid grid-cols-2 gap-6">
+                        <div class="bg-gray-700 rounded-xl p-6 card-hover">
+                            <i data-lucide="award" class="w-10 h-10 text-yellow-400 mb-3"></i>
+                            <div class="font-bold text-xl mb-1">8 Titres</div>
+                            <div class="text-gray-400 text-sm">en Jeu (M/F Kata & Combat)</div>
+                        </div>
+                        <div class="bg-gray-700 rounded-xl p-6 card-hover">
+                            <i data-lucide="target" class="w-10 h-10 text-red-400 mb-3"></i>
+                            <div class="font-bold text-xl mb-1">400+</div>
+                            <div class="text-gray-400 text-sm">Athletes Attendus</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="relative">
+                    <div class="absolute -inset-4 bg-gradient-to-r from-red-600 to-purple-600 rounded-3xl blur-2xl opacity-30"></div>
+                    <img src="https://images.unsplash.com/photo-1546519638-68e109498ffc?w=800&q=80" 
+                         alt="Karaté Competition" 
+                         class="relative rounded-2xl shadow-2xl w-full h-[500px] object-cover">
+                    
+                    <!-- Floating Badge -->
+                    <div class="absolute -bottom-6 -left-6 bg-white text-gray-900 p-6 rounded-xl shadow-xl">
+                        <div class="flex items-center gap-3">
+                            <i data-lucide="star" class="w-8 h-8 text-yellow-500"></i>
+                            <div>
+                                <div class="font-bold text-lg">Évent OF</div>
+                                <div class="text-sm text-gray-500">Fédération Française</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section: Disciplines -->
+    <section class="py-24 bg-gray-900 relative">
+        <div class="section-divider h-24"></div>
+        <div class="container mx-auto px-4 -mt-1">
+            <div class="text-center mb-16">
+                <span class="inline-block px-4 py-2 bg-purple-600 text-white text-sm font-bold rounded-full mb-4">LES DISCIPLINES</span>
+                <h2 class="font-display text-4xl md:text-5xl font-bold">Deux Épreintes, Une Gloire</h2>
+            </div>
+            
+            <div class="grid md:grid-cols-2 gap-8 max-w-5xl mx-auto">
+                <!-- Combat Card -->
+                <div class="flip-card group">
+                    <div class="flip-card-inner">
+                        <div class="flip-card-front bg-gradient-to-br from-red-600 to-red-800 rounded-3xl p-8 text-center h-full min-h-[400px] flex flex-col justify-center">
+                            <img src="https://images.unsplash.com/photo-1599058945522-28d584b6f0ff?w=400&q=80" 
+                                 alt="Karaté Combat" 
+                                 class="w-48 h-48 mx-auto rounded-full object-cover mb-6 border-4 border-white/30">
+                            <h3 class="font-display text-4xl font-bold mb-4">COMBAT</h3>
+                            <p class="text-red-200 text-lg">Kumite</p>
+                        </div>
+                        <div class="flip-card-back bg-gradient-to-br from-red-700 to-purple-800 rounded-3xl p-8 text-center h-full min-h-[400px] flex flex-col justify-center">
+                            <i data-lucide="swords" class="w-16 h-16 mx-auto mb-6 text-yellow-400"></i>
+                            <h3 class="font-display text-3xl font-bold mb-4">Kumite</h3>
+                            <p class="text-gray-200 mb-4">Affrontements dynamiques entre combattants</p>
+                            <ul class="text-left text-sm space-y-2">
+                                <li>✓ Catégories: -60kg, -67kg, -75kg, +75kg</li>
+                                <li>✓ Phases de poules + éliminatoires</li>
+                                <li>✓ Arbitrage fédéral</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Kata Card -->
+                <div class="flip-card group">
+                    <div class="flip-card-inner">
+                        <div class="flip-card-front bg-gradient-to-br from-blue-600 to-blue-800 rounded-3xl p-8 text-center h-full min-h-[400px] flex flex-col justify-center">
+                            <img src="https://images.unsplash.com/photo-1569003339405-ea396a5a8a90?w=400&q=80" 
+                                 alt="Karaté Kata" 
+                                 class="w-48 h-48 mx-auto rounded-full object-cover mb-6 border-4 border-white/30">
+                            <h3 class="font-display text-4xl font-bold mb-4">KATA</h3>
+                            <p class="text-blue-200 text-lg">Forme Technique</p>
+                        </div>
+                        <div class="flip-card-back bg-gradient-to-br from-blue-700 to-purple-800 rounded-3xl p-8 text-center h-full min-h-[400px] flex flex-col justify-center">
+                            <i data-lucide="waves" class="w-16 h-16 mx-auto mb-6 text-yellow-400"></i>
+                            <h3 class="font-display text-3xl font-bold mb-4">Kata</h3>
+                            <p class="text-gray-200 mb-4">Démonstration technique traditionnelle</p>
+                            <ul class="text-left text-sm space-y-2">
+                                <li>✓ Évaluation par un jury d'experts</li>
+                                <li>✓ Style libre ou imposé</li>
+                                <li>✓ Classement individuel</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section: Programme -->
+    <section id="programme" class="py-24 bg-gray-800 relative">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16">
+                <span class="inline-block px-4 py-2 bg-green-600 text-white text-sm font-bold rounded-full mb-4">LE PROGRAMME</span>
+                <h2 class="font-display text-4xl md:text-5xl font-bold">Calendrier de l'Événement</h2>
+            </div>
+            
+            <div class="grid md:grid-cols-2 gap-8 max-w-5xl mx-auto">
+                <!-- Day 1 -->
+                <div class="bg-gray-700 rounded-2xl overflow-hidden">
+                    <div class="bg-red-600 px-6 py-4">
+                        <h3 class="font-display text-2xl font-bold flex items-center gap-3">
+                            <i data-lucide="sun" class="w-6 h-6"></i>
+                            Samedi 4 Avril
+                        </h3>
+                    </div>
+                    <div class="p-6 space-y-4">
+                        <div class="flex gap-4">
+                            <div class="text-red-400 font-bold whitespace-nowrap">08:00</div>
+                            <div class="border-l-2 border-red-400 pl-4">
+                                <div class="font-semibold">Ouverture du gymnase</div>
+                                <div class="text-gray-400 text-sm">Accueil des délégations</div>
+                            </div>
+                        </div>
+                        <div class="flex gap-4">
+                            <div class="text-red-400 font-bold whitespace-nowrap">09:30</div>
+                            <div class="border-l-2 border-red-400 pl-4">
+                                <div class="font-semibold">Cérémonie d'ouverture</div>
+                                <div class="text-gray-400 text-sm">Discours officiels</div>
+                            </div>
+                        </div>
+                        <div class="flex gap-4">
+                            <div class="text-red-400 font-bold whitespace-nowrap">10:00</div>
+                            <div class="border-l-2 border-red-400 pl-4">
+                                <div class="font-semibold">Début des compétitions</div>
+                                <div class="text-gray-400 text-sm">Kata & Combat - Phases de poules</div>
+                            </div>
+                        </div>
+                        <div class="flex gap-4">
+                            <div class="text-red-400 font-bold whitespace-nowrap">12:00</div>
+                            <div class="border-l-2 border-red-400 pl-4">
+                                <div class="font-semibold">Pause Déjeuner</div>
+                                <div class="text-gray-400 text-sm">Restauration sur place</div>
+                            </div>
+                        </div>
+                        <div class="flex gap-4">
+                            <div class="text-red-400 font-bold whitespace-nowrap">14:00</div>
+                            <div class="border-l-2 border-red-400 pl-4">
+                                <div class="font-semibold">Reprise des combats</div>
+                                <div class="text-gray-400 text-sm">Phases éliminatoires</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Day 2 -->
+                <div class="bg-gray-700 rounded-2xl overflow-hidden">
+                    <div class="bg-blue-600 px-6 py-4">
+                        <h3 class="font-display text-2xl font-bold flex items-center gap-3">
+                            <i data-lucide="trophy" class="w-6 h-6"></i>
+                            Dimanche 5 Avril
+                        </h3>
+                    </div>
+                    <div class="p-6 space-y-4">
+                        <div class="flex gap-4">
+                            <div class="text-blue-400 font-bold whitespace-nowrap">08:30</div>
+                            <div class="border-l-2 border-blue-400 pl-4">
+                                <div class="font-semibold">Ouverture du gymnase</div>
+                                <div class="text-gray-400 text-sm">Finalistes au rendez-vous</div>
+                            </div>
+                        </div>
+                        <div class="flex gap-4">
+                            <div class="text-blue-400 font-bold whitespace-nowrap">09:00</div>
+                            <div class="border-l-2 border-blue-400 pl-4">
+                                <div class="font-semibold">Finales Kata</div>
+                                <div class="text-gray-400 text-sm">Pronostics & Émotion</div>
+                            </div>
+                        </div>
+                        <div class="flex gap-4">
+                            <div class="text-blue-400 font-bold whitespace-nowrap">11:00</div>
+                            <div class="border-l-2 border-blue-400 pl-4">
+                                <div class="font-semibold">Finales Combat</div>
+                                <div class="text-gray-400 text-sm">Les match-title tant attendus</div>
+                            </div>
+                        </div>
+                        <div class="flex gap-4">
+                            <div class="text-blue-400 font-bold whitespace-nowrap">14:00</div>
+                            <div class="border-l-2 border-blue-400 pl-4">
+                                <div class="font-semibold">Cérémonie des médailles</div>
+                                <div class="text-gray-400 text-sm">Podium & hymnes</div>
+                            </div>
+                        </div>
+                        <div class="flex gap-4">
+                            <div class="text-blue-400 font-bold whitespace-nowrap">15:30</div>
+                            <div class="border-l-2 border-blue-400 pl-4">
+                                <div class="font-semibold">Cérémonie de clôture</div>
+                                <div class="text-gray-400 text-sm">Remise des prix spéciaux</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section: Infos Pratiques -->
+    <section class="py-24 bg-gray-900">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16">
+                <span class="inline-block px-4 py-2 bg-yellow-600 text-white text-sm font-bold rounded-full mb-4">INFORMATIONS</span>
+                <h2 class="font-display text-4xl md:text-5xl font-bold">Infos Pratiques</h2>
+            </div>
+            
+            <div class="grid md:grid-cols-3 gap-8 max-w-6xl mx-auto">
+                <div class="bg-gray-800 rounded-2xl p-8 card-hover">
+                    <div class="w-16 h-16 bg-red-600 rounded-2xl flex items-center justify-center mb-6">
+                        <i data-lucide="map-pin" class="w-8 h-8"></i>
+                    </div>
+                    <h3 class="font-display text-2xl font-bold mb-4">Lieu</h3>
+                    <p class="text-gray-300 mb-4">
+                        <strong>Gymnase Intercommunal</strong><br>
+                        Rue du Stade<br>
+                        60530 Chambly
+                    </p>
+                    <a href="https://www.google.com/maps?q=Chambly+Gymnase" target="_blank" class="text-red-400 hover:text-red-300 flex items-center gap-2">
+                        Ouvrir sur Maps <i data-lucide="external-link" class="w-4 h-4"></i>
+                    </a>
+                </div>
+                
+                <div class="bg-gray-800 rounded-2xl p-8 card-hover">
+                    <div class="w-16 h-16 bg-blue-600 rounded-2xl flex items-center justify-center mb-6">
+                        <i data-lucide="ticket" class="w-8 h-8"></i>
+                    </div>
+                    <h3 class="font-display text-2xl font-bold mb-4">Entrée</h3>
+                    <p class="text-gray-300 mb-4">
+                        <strong>8€</strong> (entrée adulte)<br>
+                        Gratuit pour les - de 12 ans<br>
+                        <span class="text-gray-400 text-sm">Paiement sur place</span>
+                    </p>
+                    <p class="text-green-400 text-sm flex items-center gap-2">
+                        <i data-lucide="check-circle" class="w-4 h-4"></i>
+                        Buvette & restauration
+                    </p>
+                </div>
+                
+                <div class="bg-gray-800 rounded-2xl p-8 card-hover">
+                    <div class="w-16 h-16 bg-purple-600 rounded-2xl flex items-center justify-center mb-6">
+                        <i data-lucide="contact" class="w-8 h-8"></i>
+                    </div>
+                    <h3 class="font-display text-2xl font-bold mb-4">Contact</h3>
+                    <p class="text-gray-300 mb-4">
+                        <strong>Karaté Club de Chambly</strong><br>
+                        karatedo.chambly@gmail.com<br>
+                        07 65 86 82 81
+                    </p>
+                    <p class="text-gray-400 text-sm">
+                        Organisé par la<br>
+                        Fédération Française de Karaté
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section: Inscriptions -->
+    <section id="inscriptions" class="py-24 bg-gradient-to-br from-red-700 to-red-900 relative overflow-hidden">
+        <div class="absolute inset-0 pattern-bg opacity-20"></div>
+        <div class="container mx-auto px-4 relative z-10">
+            <div class="text-center mb-12">
+                <span class="inline-block px-4 py-2 bg-white/20 text-white text-sm font-bold rounded-full mb-4">PARTICIPANTS</span>
+                <h2 class="font-display text-4xl md:text-5xl font-bold mb-6">Vous êtes Athlète ?</h2>
+                <p class="text-xl text-red-200 max-w-2xl mx-auto mb-8">
+                    Les inscriptions se font via la plateforme fédérale FFkarate avec votre compte Sikada.
+                </p>
+            </div>
+            
+            <div class="max-w-4xl mx-auto">
+                <div class="bg-white rounded-2xl p-8 md:p-12">
+                    <h3 class="font-display text-3xl font-bold text-gray-900 mb-6 text-center">Comment s'inscrire ?</h3>
+                    
+                    <div class="grid md:grid-cols-2 gap-6 mb-8">
+                        <div class="flex gap-4">
+                            <div class="w-12 h-12 bg-red-100 rounded-full flex items-center justify-center flex-shrink-0">
+                                <span class="text-red-600 font-bold text-xl">1</span>
+                            </div>
+                            <div>
+                                <div class="font-bold text-gray-900 mb-1">Connectez-vous</div>
+                                <div class="text-gray-600 text-sm">Via <strong>ffkcompetition.fr</strong> avec vos identifiants Sikada</div>
+                            </div>
+                        </div>
+                        <div class="flex gap-4">
+                            <div class="w-12 h-12 bg-red-100 rounded-full flex items-center justify-center flex-shrink-0">
+                                <span class="text-red-600 font-bold text-xl">2</span>
+                            </div>
+                            <div>
+                                <div class="font-bold text-gray-900 mb-1">Sélectionnez l'épreuve</div>
+                                <div class="text-gray-600 text-sm">Championnat de France Seniors - Chambly</div>
+                            </div>
+                        </div>
+                        <div class="flex gap-4">
+                            <div class="w-12 h-12 bg-red-100 rounded-full flex items-center justify-center flex-shrink-0">
+                                <span class="text-red-600 font-bold text-xl">3</span>
+                            </div>
+                            <div>
+                                <div class="font-bold text-gray-900 mb-1">Validez</div>
+                                <div class="text-gray-600 text-sm">Prenez votre licence à jour</div>
+                            </div>
+                        </div>
+                        <div class="flex gap-4">
+                            <div class="w-12 h-12 bg-red-100 rounded-full flex items-center justify-center flex-shrink-0">
+                                <span class="text-red-600 font-bold text-xl">4</span>
+                            </div>
+                            <div>
+                                <div class="font-bold text-gray-900 mb-1">C'est prêt !</div>
+                                <div class="text-gray-600 text-sm">Présentez-vous le jour J</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="text-center">
+                        <a href="https://ffkcompetition.fr" target="_blank" class="inline-flex items-center gap-3 bg-red-600 text-white px-8 py-4 rounded-xl font-bold text-lg hover:bg-red-700 transition-all">
+                            <i data-lucide="external-link" class="w-6 h-6"></i>
+                            Accéder à FFkcompetition
+                        </a>
+                        <p class="text-gray-500 text-sm mt-4">Si vous n'avez pas de compte Sikada, contactez votre club.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section: Galerie -->
+    <section class="py-24 bg-gray-800">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16">
+                <span class="inline-block px-4 py-2 bg-pink-600 text-white text-sm font-bold rounded-full mb-4">2025</span>
+                <h2 class="font-display text-4xl md:text-5xl font-bold">Éditions Précédentes</h2>
+                <p class="text-gray-400 mt-4">Revivez l'ambiance du Championnat de France</p>
+            </div>
+            
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4 max-w-6xl mx-auto">
+                <div class="aspect-square rounded-xl overflow-hidden">
+                    <img src="https://images.unsplash.com/photo-1599058945522-28d584b6f0ff?w=400&q=80" alt="Karaté 1" class="w-full h-full object-cover hover:scale-110 transition-transform duration-500">
+                </div>
+                <div class="aspect-square rounded-xl overflow-hidden">
+                    <img src="https://images.unsplash.com/photo-1569003339405-ea396a5a8a90?w=400&q=80" alt="Karaté 2" class="w-full h-full object-cover hover:scale-110 transition-transform duration-500">
+                </div>
+                <div class="aspect-square rounded-xl overflow-hidden">
+                    <img src="https://images.unsplash.com/photo-1546519638-68e109498ffc?w=400&q=80" alt="Karaté 3" class="w-full h-full object-cover hover:scale-110 transition-transform duration-500">
+                </div>
+                <div class="aspect-square rounded-xl overflow-hidden">
+                    <img src="https://images.unsplash.com/photo-1612151855475-877969f4a6cc?w=400&q=80" alt="Karaté 4" class="w-full h-full object-cover hover:scale-110 transition-transform duration-500">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-950 py-16">
+        <div class="container mx-auto px-4">
+            <div class="grid md:grid-cols-4 gap-8 max-w-6xl mx-auto mb-12">
+                <div class="md:col-span-2">
+                    <div class="flex items-center gap-3 mb-4">
+                        <div class="w-12 h-12 bg-red-600 rounded-xl flex items-center justify-center">
+                            <i data-lucide="waves" class="w-6 h-6"></i>
+                        </div>
+                        <div>
+                            <div class="font-display text-xl font-bold">CHAMBLY 2026</div>
+                            <div class="text-gray-500 text-sm">Championnat de France Seniors</div>
+                        </div>
+                    </div>
+                    <p class="text-gray-400 mb-6 max-w-md">
+                        Le Karaté Club de Chambly est fier d'accueillir cette compétition nationale.
+                        40 ans d'excellence au service du karaté français.
+                    </p>
+                </div>
+                
+                <div>
+                    <h4 class="font-bold mb-4">Liens Utiles</h4>
+                    <ul class="space-y-2 text-gray-400">
+                        <li><a href="https://www.ffkarate.fr" class="hover:text-white transition-colors">Fédération Française</a></li>
+                        <li><a href="https://www.karate-chambly.fr" class="hover:text-white transition-colors">KC Chambly</a></li>
+                        <li><a href="https://ffkcompetition.fr" class="hover:text-white transition-colors">FFkcompetition</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="font-bold mb-4">Contact</h4>
+                    <ul class="space-y-2 text-gray-400">
+                        <li>karate.chambly@gmail.com</li>
+                        <li>07 65 86 82 81</li>
+                        <li>60530 Chambly</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="border-t border-gray-800 pt-8 text-center text-gray-500">
+                <p>© 2026 Karaté Club de Chambly. Organisé avec la Fédération Française de Karaté.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Countdown Script -->
+    <script>
+        // Countdown to April 4, 2026
+        const eventDate = new Date('2026-04-04T09:00:00').getTime();
+        
+        function updateCountdown() {
+            const now = new Date().getTime();
+            const distance = eventDate - now;
+            
+            if (distance > 0) {
+                document.getElementById('days').textContent = Math.floor(distance / (1000 * 60 * 60 * 24)).toString().padStart(2, '0');
+                document.getElementById('hours').textContent = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60)).toString().padStart(2, '0');
+                document.getElementById('minutes').textContent = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60)).toString().padStart(2, '0');
+                document.getElementById('seconds').textContent = Math.floor((distance % (1000 * 60)) / 1000).toString().padStart(2, '0');
+            }
+        }
+        
+        updateCountdown();
+        setInterval(updateCountdown, 1000);
+    </script>
+
+    <!-- Initialize Icons -->
+    <script>
+        lucide.createIcons();
+    </script>
+</body>
+</html>
